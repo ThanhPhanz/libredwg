@@ -608,6 +608,8 @@
   UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODELDEF, ACDBNAVISWORKSMODELDEF, AcDbNavisworksModelDef)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, MPOLYGON) /* ent, hatch-like */
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, RTEXT) /* ent expresstools */
+  // by cppname, with the dxfname "Coordination Model" of AutoCAD and ODA
+  UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODEL, Coordination Model, AcDbNavisworksModel) /* ent */
 
   // coverage exists, but broken and being worked on. needs -DDEBUG_CLASSES. See also
   // examples/unknown with all the unknown blobs of these.
@@ -615,8 +617,6 @@
   // DXF output skipped, but some INDXF are done.
   DEBUGGING_CLASS     (ACTION, SUNSTUDY)          // almost
 
-  DEBUGGING_CLASS_CPP (ACTION, NAVISWORKSMODEL, AcDbNavisworksModel)   /* ent,
-                                                     dxfname COORDINATION_MODEL? */
   DEBUGGING_CLASS     (ACTION, GEOMAPIMAGE)  // LiveMap image overlay
   DEBUGGING_CLASS_DXF (ACTION, ASSOCRESTOREENTITYSTATEACTIONBODY, ACDBASSOCRESTOREENTITYSTATEACTIONBODY)
   DEBUGGING_CLASS_DXF (ACTION, ASSOCMLEADERACTIONBODY, ACDBASSOCMLEADERACTIONBODY)
