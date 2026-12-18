@@ -373,6 +373,7 @@ testobjects += \
 	assocviewrepactionbody \
 	detailboundary \
 	navisworksmodeldef \
+	rtext \
 	sectionline \
 	viewrepblockreference \
 	acsh_subent_color_class \
@@ -1178,7 +1179,6 @@ testdebug = \
 	persubentmgr \
 	pointpath \
 	revolvedsurface \
-	rtext \
 	sunstudy \
 	sweptsurface \
 	table \
