@@ -608,6 +608,7 @@
   UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODELDEF, ACDBNAVISWORKSMODELDEF, AcDbNavisworksModelDef)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, MPOLYGON) /* ent, hatch-like */
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, RTEXT) /* ent expresstools */
+  UNSTABLE_CLASS_ALLOW_DXF (ACTION, BLOCKPROPERTIESTABLEGRIP)
   // by cppname, with the dxfname "Coordination Model" of AutoCAD and ODA
   UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODEL, Coordination Model, AcDbNavisworksModel) /* ent */
 
@@ -712,7 +713,6 @@
   DEBUGGING_CLASS     (ACTION, XYGRIPENTITY)
   DEBUGGING_CLASS     (ACTION, XYPARAMETERENTITY)
   DEBUGGING_CLASS     (ACTION, BLOCKPROPERTIESTABLE)
-  DEBUGGING_CLASS     (ACTION, BLOCKPROPERTIESTABLEGRIP)
 
   // unimplemented, passed through. coverage exists mostly, but documentation not.
   // DXF output skipped

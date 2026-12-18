@@ -24,7 +24,7 @@ Major features:
     pattern and gradient in the DXF, SECTIONLINE and DETAILBOUNDARY with
     their vertices, ASSOCVIEWREPACTIONBODY, checked with ODA DWGs since r2000,
     the Express Tools RTEXT, NAVISWORKSMODEL with its DXF name
-    "Coordination Model"
+    "Coordination Model", BLOCKPROPERTIESTABLEGRIP
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
