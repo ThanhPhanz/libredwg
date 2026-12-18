@@ -633,7 +633,8 @@ dwg_free_variable_type (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       return dwg_free_variable_no_class (dwg, obj);
     }
 
-  if (strNE (obj->dxfname, klass->dxfname))
+  // ODA's class dxfname AcDbNavisworksModelDef is our ACDBNAVISWORKSMODELDEF
+  if (strcasecmp (obj->dxfname, klass->dxfname))
     {
       // But we know how to handle the UNKNOWN_* types
       if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
