@@ -853,15 +853,12 @@ dxf_read_string (Bit_Chain *dat, char **string)
                   dat->byte += 7;
                 }
             }
-          // reverse cquote(): embedded LF/CR are written as ^J / ^M
-          else if (s[0] == '^' && s[1] == 'J' && dat->byte + 1 < dat->size)
+          // reverse cquote(): a C0 control byte is written as ^@ .. ^_,
+          // e.g. LF as ^J, and a literal caret as "^ " (GH #1718)
+          else if (s[0] == '^' && dat->byte + 1 < dat->size
+                   && ((s[1] >= '@' && s[1] <= '_') || s[1] == ' '))
             {
-              buf[i++] = '\n';
-              dat->byte++;
-            }
-          else if (s[0] == '^' && s[1] == 'M' && dat->byte + 1 < dat->size)
-            {
-              buf[i++] = '\r';
+              buf[i++] = s[1] == ' ' ? '^' : (char)(s[1] - 0x40);
               dat->byte++;
             }
           else
@@ -3815,7 +3812,6 @@ add_3DSOLID_encr (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       if (pair->code == 1)
         {
           strcat ((char *)o->encr_sat_data[0], "\n");
-          // For the replacement of "^ " with "^" see below
           i++;
         }
 
@@ -3831,15 +3827,11 @@ add_3DSOLID_encr (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       o->acis_data = (BITCODE_RC *)xcalloc (1, total + 1);
       if (!o->acis_data)
         return NULL;
+      // The "^ " of a literal caret, an encrypted 'A', is already read as
+      // "^" by dxf_read_string, and a binary DXF has it as is.
       for (i = 0; i < total; i++)
         {
-          if (o->encr_sat_data[0][i] == '^' && i + 1 < total
-              && o->encr_sat_data[0][i + 1] == ' ')
-            {
-              o->acis_data[idx++] = 'A';
-              i++;
-            }
-          else if (o->encr_sat_data[0][i] <= 32)
+          if (o->encr_sat_data[0][i] <= 32)
             o->acis_data[idx++] = o->encr_sat_data[0][i];
           else
             o->acis_data[idx++] = 159 - o->encr_sat_data[0][i];

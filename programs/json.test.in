@@ -369,6 +369,29 @@ then
         rm -f ./OcsEntities.dwg ./OcsEntities2.dwg
     fi
 
+    # GH #1718: the carets of a DXF string, ^J a LF, ^A a 0x01, "^ " a caret,
+    # read and written back as such
+    if [ -x "./dxf2dwg${EXEEXT}" ]; then
+        LC_ALL=C awk '{ sub(/\r$/, "") } $0 == "TEXT" { t = 1 }
+            t && prev == "  1" { $0 = "a^ Jb^Ac^Jd"; t = 0 }
+            { prev = $0; print }' "$DATADIR/2000/OcsEntities2.dxf" >caret.dxf
+        $TESTPROG "./dxf2dwg${EXEEXT}" -y -o caret.dwg caret.dxf >/dev/null 2>&1
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -o caret_out.dxf caret.dwg >/dev/null 2>&1
+        echo "dwgread -O json caret.dwg | jq text_value"
+        if $TESTPROG "./dwgread${EXEEXT}" -O json caret.dwg 2>/dev/null |
+               $JQ -e '[.OBJECTS[] | select(.entity == "TEXT") | .text_value]
+                       == ["a^Jb\u0001c\nd"]' >/dev/null 2>&1 &&
+           [ "$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+                   code == 0 { e = $0 } e == "TEXT" && code == 1 { print }' \
+                   caret_out.dxf)" = "a^ Jb^Ac^Jd" ]
+        then
+            echo json dxf carets ok
+        else
+            i=$((i+1))
+        fi
+        rm -f ./caret.dxf ./caret.dwg ./caret_out.dxf
+    fi
+
     # 2000/PolylineSplineFit.dxf: points on the curves, not the frame
     if [ -x "./dxf2dwg${EXEEXT}" ] &&
        $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PolylineSplineFit.dwg \

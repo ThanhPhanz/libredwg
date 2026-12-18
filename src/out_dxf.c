@@ -1357,6 +1357,12 @@ cquote (char *restrict dest, const size_t len, const char *restrict src)
           *dest++ = '^';
           *dest++ = (char)(c + 0x40);
         }
+      // and a literal caret as "^ ", as AutoCAD and ODA (GH #1718)
+      else if (c == '^' && dest + 1 < dend)
+        {
+          *dest++ = '^';
+          *dest++ = ' ';
+        }
       // Convert Asian MIF \M+nxxxx to \U+xxxx
       // 1: 932 ShiftJIS
       // 2: 950 BIG5
@@ -1534,6 +1540,14 @@ dxf_write_chunked (Bit_Chain *restrict dat, const char *restrict str,
                   break;
                 }
             }
+          // nor a caret pair of cquote(), the readers decode each line
+          {
+            size_t i = 0;
+            while (i < chunk)
+              i += str[i] == '^' ? 2 : 1;
+            if (i > chunk)
+              chunk--;
+          }
         }
       GROUP (chunk < len ? dxf + 2 : dxf);
       dxf_fputs_escaped (dat, str, chunk);
@@ -1613,6 +1627,20 @@ dxf_fixup_string (Bit_Chain *restrict dat, const char *restrict str,
           if (qlen > 250)
             LOG_TRACE ("Split overlong string");
           dxf_write_chunked (dat, cstr, qlen, dxf);
+          free (cstr);
+        }
+      else if (opts && strchr (str, '^'))
+        {
+          // only literal carets to quote, without the roundtrip above
+          const size_t len = strlen (str);
+          char *cstr = (char *)malloc ((2 * len) + 1);
+          if (!cstr)
+            {
+              LOG_ERROR ("Out of memory");
+              return;
+            }
+          cquote (cstr, (2 * len) + 1, str);
+          dxf_write_chunked (dat, cstr, strlen (cstr), dxf);
           free (cstr);
         }
       else // TFF, or an opts=1 string clean enough to need no quoting
