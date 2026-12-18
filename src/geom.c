@@ -1159,6 +1159,17 @@ polyline_spline_to_bezier (const BITCODE_3DPOINT *frame,
   return (int)n;
 }
 
+/* The control points from the fit points are written to the DXF: the same
+   on all platforms only without the contraction of a * b + c into a fused
+   multiply-add, which GCC and clang do by default where it is in the
+   instruction set, e.g. aarch64 (GH #1720). */
+#if defined(__clang__)
+#  pragma STDC FP_CONTRACT OFF
+#elif defined(__GNUC__)
+#  pragma GCC push_options
+#  pragma GCC optimize("fp-contract=off")
+#endif
+
 // One row of a tridiagonal system: a * x[r-1] + b * x[r] + c * x[r+1] = d
 typedef struct _fit_row
 {
@@ -1400,6 +1411,12 @@ spline_from_fit_points (const Dwg_Entity_SPLINE *spline,
   free (x);
   return ok;
 }
+
+#if defined(__clang__)
+#  pragma STDC FP_CONTRACT DEFAULT
+#elif defined(__GNUC__)
+#  pragma GCC pop_options
+#endif
 
 // A growing array of points.  ok is 0 after a failed allocation.
 typedef struct _point_list
