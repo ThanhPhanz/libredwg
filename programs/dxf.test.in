@@ -541,6 +541,35 @@ for t in angdim dmdim orddim radim radimlg; do
     fi
 done
 
+# GH #1716: the negative MTEXT column heights, as ODA
+dwg="$DATADIR/2018/Text.dwg"
+tgt="../mtextcol_2018.dxf"
+log="mtextcol_2018.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -f "$dwg" ] && [ -x "./dxf2dwg${EXEEXT}" ]; then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+    LC_ALL=C awk 'BEGIN { ORS = "\r\n" } { sub(/\r$/, "") }
+        /^Embedded Object$/ { emb = 1 }
+        emb && prev == " 72" { $0 = "     2" }
+        emb && prev == " 46" { print "-57.5"; print " 46"; $0 = "12.25"; emb = 0 }
+        { prev = $0; print }' "$tgt" >mtextcol.dxf
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 -o mtextcol.dwg mtextcol.dxf 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" mtextcol.dwg 2>/dev/null >/dev/null
+    rm -f ./mtextcol.dxf ./mtextcol.dwg
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { emb = 0 }
+        code == 101 && $0 == "Embedded Object" { emb = 1 }
+        emb && code == 46 { printf "%s ", $0 }' "$tgt")"
+    if [ "$got" = "-57.5 12.25 " ]
+    then
+        echo "$tgt" column heights ok
+    else
+        echo "$tgt" column heights fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example
