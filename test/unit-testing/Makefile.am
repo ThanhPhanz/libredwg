@@ -374,6 +374,11 @@ testobjects += \
 	detailboundary \
 	navisworksmodeldef \
 	sectionline \
+	motionpath \
+	curvepath \
+	pointpath \
+	centermarkactionbody \
+	centerlineactionbody \
 	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
@@ -1149,9 +1154,6 @@ testdebug = \
 	assocedgeactionparam \
 	contextdatamanager \
 	csacdocumentoptions \
-	curvepath \
-	centerlineactionbody \
-	centermarkactionbody \
 	centermarkpatternactionbody \
 	edgeextensionactionbody \
 	smartcenteractionbody \
@@ -1170,13 +1172,11 @@ testdebug = \
 	helix \
 	loftedsurface \
 	mleaderobjectcontextdata \
-	motionpath \
 	mtextattributeobjectcontextdata \
 	navisworksmodel \
 	nurbsurface \
 	partial_viewing_index \
 	persubentmgr \
-	pointpath \
 	revolvedsurface \
 	rtext \
 	sunstudy \
