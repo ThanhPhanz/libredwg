@@ -30983,6 +30983,8 @@ Dwg_TABLESTYLE_cellstyle*
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
@@ -31000,6 +31002,8 @@ BS,	DXF 90
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
@@ -31017,6 +31021,8 @@ BS,	DXF 90
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
@@ -31647,6 +31653,8 @@ H
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
@@ -34059,6 +34067,8 @@ H,	DXF 340
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
@@ -34076,6 +34086,8 @@ BS,	DXF 90
 struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
+@item pab
+Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
 BS,	DXF 90
 
