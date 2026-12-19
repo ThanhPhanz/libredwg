@@ -348,6 +348,10 @@ testobjects = \
 	assocpointrefactionparam \
 	assocvertexactionparam \
 	assocosnappointrefactionparam \
+	assocmleaderactionbody \
+	assocordinatedimactionbody \
+	assocrestoreentitystateactionbody \
+	assocrotateddimactionbody \
 	blockparamdependencybody \
 	blockalignedconstraintparameter \
 	blockangularconstraintparameter \
@@ -1136,14 +1140,10 @@ testdebug = \
 	annotscaleobjectcontextdata \
 	arcalignedtext \
 	assocarraymodifyactionbody \
-	assocmleaderactionbody \
 	assocedgechamferactionbody \
 	assocedgefilletactionbody \
-	assocrestoreentitystateactionbody \
 	assoc3pointangulardimactionbody \
 	assocaligneddimactionbody \
-	assocordinatedimactionbody \
-	assocrotateddimactionbody \
 	assocsweptsurfaceactionbody \
 	assocperssubentmanager \
 	assocedgeactionparam \

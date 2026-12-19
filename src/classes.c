@@ -4669,6 +4669,9 @@ object_alias (char *restrict name)
     strcpy (name, "GEOMAPDEF");
   else if (strEQc (name, "AcDbNavisworksModelDef"))
     strcpy (name, "NAVISWORKSMODELDEF");
+  // ODA's dxfname
+  else if (strEQc (name, "ACDbAssocRestoreEntityStateActionBody"))
+    strcpy (name, "ASSOCRESTOREENTITYSTATEACTIONBODY");
   else if (strEQc (name, "ACDBPOINTCLOUDDEF_EX"))
     strcpy (name, "POINTCLOUDDEFEX");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))
